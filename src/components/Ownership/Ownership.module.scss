@@ -1,0 +1,177 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.ownership {
+  padding-block: 5rem;
+
+  @include desktop {
+    padding-block: 8rem;
+  }
+}
+
+.inner {
+  @include container;
+}
+
+.title {
+  @include display(2.5rem, 5rem);
+  max-width: 13ch;
+
+  em {
+    font-style: normal;
+    color: $violet;
+  }
+}
+
+.promises {
+  display: grid;
+  margin-top: 3.5rem;
+  border-top: 2px solid $deep;
+
+  @include tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.promise {
+  padding-block: 1.75rem;
+  border-bottom: 1px solid $line;
+
+  dt {
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  dd {
+    margin-top: 0.625rem;
+    color: $ink-soft;
+    font-size: 1rem;
+  }
+}
+
+.plansHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: 5rem;
+}
+
+.plansTitle {
+  font-weight: 800;
+  font-size: clamp(1.75rem, 1rem + 2.2vw, 2.75rem);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.plansNote {
+  color: $ink-soft;
+  font-size: 0.9375rem;
+}
+
+.plans {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+
+  @include tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.plan {
+  padding: 2rem;
+  border-radius: $radius;
+  background: $mist;
+
+  @include desktop {
+    padding: 2.75rem;
+  }
+}
+
+.recommended {
+  background: $deep;
+  color: $white;
+
+  .planSummary,
+  .planItems {
+    color: $lilac;
+  }
+
+  .planItems li::before {
+    background: $pink;
+  }
+}
+
+.planHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.planName {
+  font-weight: 800;
+  font-size: 1.625rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.badgeSpacer {
+  visibility: hidden; // keeps both plan titles on one baseline when side by side
+
+  @media (max-width: 767px) {
+    display: none;
+  }
+}
+
+.badge {
+  order: -1;
+  padding: 0.375rem 0.875rem;
+  border-radius: 999px;
+  background: $pink;
+  color: $night;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.planSummary {
+  margin-top: 0.75rem;
+  color: $ink-soft;
+  font-weight: 500;
+}
+
+.planItems {
+  display: grid;
+  gap: 0.875rem;
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba($line, 0.5);
+  color: $deep;
+
+  li {
+    position: relative;
+    padding-left: 1.5rem;
+
+    // Quarter-circle bullet: the tile module at its smallest scale
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.45em;
+      width: 0.75rem;
+      height: 0.75rem;
+      background: $violet;
+      border-radius: 0 0 100% 0;
+    }
+  }
+}

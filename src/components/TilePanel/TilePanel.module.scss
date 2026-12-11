@@ -1,0 +1,34 @@
+@use "../../styles/variables" as *;
+
+.panel {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  border: 1px solid $line;
+  background: $line;
+  gap: 1px; // hairline joints between tiles
+}
+
+.cell {
+  overflow: hidden;
+  // The panel forges itself on load: tiles arrive turned and settle into place, in reading order.
+  animation: settle 1.1s $ease-out backwards;
+  animation-delay: calc(var(--i) * 55ms + 150ms);
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell {
+    animation: none;
+  }
+
+  .cell svg {
+    transition: none;
+  }
+}

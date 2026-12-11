@@ -1,0 +1,25 @@
+@use "../../styles/variables" as *;
+
+.tile {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  transform: rotate(var(--turn, 0deg));
+  transition: transform 0.9s $ease-out;
+}
+
+.flame {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  background: $deep;
+}
+
+.flameMark {
+  width: 52%;
+  height: 52%;
+  background: $lilac;
+  mask: url("/icones/logoApenasIconeSemFundo.png") center / contain no-repeat;
+}

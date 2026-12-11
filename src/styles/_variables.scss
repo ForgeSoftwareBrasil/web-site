@@ -1,23 +1,20 @@
-// Forge Software - design tokens
+// Forge Software - design tokens (from "identidade visual.md")
 
-$color-purple-start: #b200d1;
-$color-purple-end: #32005e;
-$color-bg-light: #e9e4ea;
-$color-white: #ffffff;
-$color-text-dark: #2b0675;
-$color-accent: #b600ae;
-$color-accent-dark: #8a0086;
-$color-whatsapp: #25d366;
+$violet: #9903c2; // action, highlights on white
+$deep: #2f0265; // primary ink, dark fields
+$pink: #ff3d9a; // accent, only on dark grounds
+$pink-on-light: #c2186b;
+$mist: #e9e5ee;
+$lilac: #e3d4eb;
+$ink-soft: #5e4d74; // secondary text
+$line: #d9cfe3;
+$night: #150824;
+$white: #ffffff;
+$whatsapp: #25d366;
 
-$gradient-primary: linear-gradient(135deg, $color-purple-start 0%, $color-purple-end 100%);
+$gradient-brand: linear-gradient(135deg, $violet 0%, $deep 100%);
 
-$font-family-base: var(--font-poppins), "Poppins", "Segoe UI", sans-serif;
+$font: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
 
-$container-max-width: 1200px;
-$section-padding-y: 5rem;
-$section-padding-y-mobile: 3.5rem;
-
-$radius-md: 12px;
-$radius-lg: 20px;
-
-$transition-base: 0.3s ease;
+$radius: 12px;
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);

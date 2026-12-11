@@ -1,110 +1,183 @@
 @use "../../styles/variables" as *;
 @use "../../styles/mixins" as *;
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+.hero {
+  @include container;
+  padding-block: 1.5rem 4rem;
+
+  @include desktop {
+    padding-bottom: 6rem;
   }
 }
 
-.hero {
-  position: relative;
-  min-height: 92vh;
+.nav {
   display: flex;
   align-items: center;
-  justify-content: center;
-  background: $gradient-primary;
-  padding: 8rem 1.5rem 5rem;
-  overflow: hidden;
+  gap: 2rem;
+  min-height: 56px;
+}
 
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.12), transparent 55%);
-    pointer-events: none;
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-weight: 800;
+  font-size: 0.875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-right: auto;
+}
+
+.flame {
+  width: 26px;
+  height: 26px;
+  background: $violet;
+  mask: url("/icones/logoApenasIconeSemFundo.png") center / contain no-repeat;
+}
+
+.links {
+  display: none;
+  gap: 2.25rem;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: $ink-soft;
+
+  a {
+    text-decoration: underline 2px transparent;
+    text-underline-offset: 6px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+
+    &:hover {
+      color: $deep;
+      text-decoration-color: $violet;
+    }
+  }
+
+  @include desktop {
+    display: flex;
+  }
+}
+
+.navCta {
+  @include pill;
+  display: none; // the floating WhatsApp button covers small screens
+  white-space: nowrap;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  font-size: 0.9375rem;
+  border: 2px solid $deep;
+
+  &:hover {
+    background: $deep;
+    color: $white;
+  }
+
+  @include tablet {
+    display: inline-flex;
   }
 }
 
 .inner {
-  position: relative;
-  max-width: 780px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
+  display: grid;
+  grid-template-areas: "title" "art" "copy";
+  gap: 2rem;
+  padding-top: 2rem;
 
-.animateIn {
-  opacity: 0;
-  animation: fadeInUp 0.8s ease forwards;
-}
-
-.flameBadge {
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1.75rem;
-  animation-delay: 0s;
-}
-
-.flameIcon {
-  height: 100%;
-}
-
-.title {
-  color: $color-white;
-  font-size: clamp(2rem, 5vw + 1rem, 3.5rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  margin-bottom: 1.5rem;
-  animation-delay: 0.2s;
-}
-
-.subtitle {
-  color: $color-white;
-  font-size: clamp(1.05rem, 1vw + 0.9rem, 1.35rem);
-  line-height: 1.6;
-  max-width: 620px;
-  margin-bottom: 2.5rem;
-  opacity: 0.92;
-  animation-delay: 0.4s;
-}
-
-.cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: $color-white;
-  color: $color-purple-end;
-  font-weight: 600;
-  font-size: 1.05rem;
-  padding: 1rem 2.25rem;
-  border-radius: 999px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-  transition: transform $transition-base, box-shadow $transition-base;
-  animation-delay: 0.6s;
-
-  &:hover {
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
-    color: $color-white;
-    background: $color-accent;
+  @include desktop {
+    grid-template-areas: "title art" "copy art";
+    grid-template-columns: minmax(0, 1fr) 500px;
+    grid-template-rows: auto 1fr;
+    column-gap: 4rem;
+    row-gap: 0;
+    padding-top: 4.5rem;
   }
 }
 
-@include tablet {
-  .hero {
-    min-height: 88vh;
+.title {
+  grid-area: title;
+  font-weight: 800;
+  font-size: clamp(2.75rem, 1.2rem + 5.2vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+
+  em {
+    font-style: normal;
+    color: $violet;
+  }
+}
+
+.copy {
+  grid-area: copy;
+}
+
+.lead {
+  @include desktop {
+    margin-top: 1.75rem;
+  }
+  max-width: 34rem;
+  font-size: 1.1875rem;
+  color: $ink-soft;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: 2.5rem;
+}
+
+.cta {
+  @include pill;
+  min-height: 60px;
+  padding: 0 2rem;
+  font-size: 1.0625rem;
+  background: $violet;
+  color: $white;
+
+  &:hover {
+    background: $deep;
+  }
+}
+
+.ctaIcon {
+  width: 22px;
+  height: 22px;
+}
+
+.secondary {
+  font-weight: 700;
+  text-decoration: underline 2px $violet;
+  text-underline-offset: 6px;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $violet;
+  }
+}
+
+.place {
+  margin-top: 3rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $ink-soft;
+}
+
+.art {
+  grid-area: art;
+  width: 100%;
+
+  // Phones: a 4x2 band of the panel (flame row included) so the signature is in the first view
+  @media (max-width: 1023px) {
+    max-width: 560px;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+  }
+
+  @include desktop {
+    align-self: start;
+    padding-top: 0.75rem; // meet the headline's cap height
   }
 }

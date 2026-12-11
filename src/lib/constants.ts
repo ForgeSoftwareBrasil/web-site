@@ -9,4 +9,4 @@ export const CONTACT_EMAIL = "forgesoftwarebrasil@gmail.com";
 export const CONTACT_PHONE_DISPLAY = "(31) 97538-6430";
 
 export const INSTAGRAM_URL = "https://www.instagram.com/forgesoftwarebr";
-export const LINKEDIN_URL = "#";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/forge-software-a3189442b/";
