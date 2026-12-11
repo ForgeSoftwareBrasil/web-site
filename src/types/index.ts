@@ -1,36 +1,13 @@
-import type { ReactNode } from "react";
+import type { TileSpec } from "@/components/Tile/Tile";
 
 export interface Service {
   id: string;
   title: string;
   description: string;
-  icon: ReactNode;
+  tile: TileSpec;
 }
 
-export interface Differential {
-  id: string;
+export interface Step {
   title: string;
   description: string;
-  emoji: string;
-}
-
-export interface Testimonial {
-  id: string;
-  name: string;
-  role: string;
-  content: string;
-  avatarUrl: string;
-}
-
-export interface SectionProps {
-  children: ReactNode;
-  className?: string;
-  id?: string;
-}
-
-export interface SocialLink {
-  id: string;
-  label: string;
-  href: string;
-  icon: ReactNode;
 }
